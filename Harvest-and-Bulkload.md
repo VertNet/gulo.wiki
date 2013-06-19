@@ -49,3 +49,8 @@ From the REPL, get `use` the harvest namespace and run `harvest-all`:
 ;; "vnproject" is the S3 bucket to move data to
 ;; "data/staging" is the place you'll be storing the output data
 ```
+
+For a small number of resources, this will take a few minutes. If you're harvesting everything, just let it run in its screen until it finishes.
+
+### Bulkloading
+The easiest thing is just to follow the instructions in `[bulkload.sh](https://github.com/VertNet/webapp/blob/develop/tools/search/bulkload.sh)` in the `[webapp](https://github.com/VertNet/webapp)` project.
