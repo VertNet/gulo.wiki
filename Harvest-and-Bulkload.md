@@ -1,7 +1,7 @@
 ### Good to have installed/configured
-* ec2 command line tools: download and install from http://aws.amazon.com/developertools/351
-* echo "export AWS_ACCESS_KEY=<vertnet key>" >> ~/.bashrc - make sure to include the vertnet key
-* echo "export AWS_SECRET_KEY=<vertnet secret key>" >> ~/.bashrc - make sure to include the secret key
+* ec2 command line tools: download and install from `http://aws.amazon.com/developertools/351`
+* `echo "export AWS_ACCESS_KEY=<vertnet key>" >> ~/.bashrc` - make sure to include the vertnet key
+* `echo "export AWS_SECRET_KEY=<vertnet secret key>" >> ~/.bashrc` - make sure to include the secret key
 
 ### Launching EC2 instance with VertNet AMI
 Assuming you've go the ec2 tools installed, you can launch the harvest/bulkload instance in one go:
