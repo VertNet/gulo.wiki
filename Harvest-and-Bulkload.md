@@ -27,3 +27,25 @@ If you want to rebuild the VertNet AMI from scratch, launch a generic Ubuntu 12.
 `ec2-run-instances ami-d0f89fb9 -n 1 -k vertnet --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY`
 
 The only difference is the AMI id. Once it's running, use the [ec2-bootstrap](https://github.com/VertNet/gulo/blob/develop/dev/bootstrap.sh) script to configure the machine, including installing Java and a few handy utility programs, cloning project files, etc. You must be present for the end of the script so that you can supply the required AWS and CartoDB credentials.
+
+### Harvesting
+Once you have your instance running and configured, you need to launch a REPL and kick off harvesting.
+
+**Before you start the harvest, make sure that the folder at `s3n://vnproject/data/staging` exists and is empty. The fastest way to delete anything left in that folder is from the AWS admin console's S3 tab.**
+
+Then open a screen and launch your REPL:
+```shell
+screen -m
+lein repl
+```
+
+From the REPL, get `use` the harvest namespace and run `harvest-all`:
+```clojure
+(use 'gulo.harvest)
+(in-ns 'gulo.harvest)
+
+(harvest-all "/mnt/beast" "vnproject" "data/staging")
+;; "/mnt/beast" is the local output location
+;; "vnproject" is the S3 bucket to move data to
+;; "data/staging" is the place you'll be storing the output data
+```
