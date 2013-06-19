@@ -1,0 +1,1 @@
+Once the harvest is complete, we want to put the data into CartoDB. This will tell you how.
