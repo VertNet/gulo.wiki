@@ -33,6 +33,8 @@ Once you have your instance running and configured, you need to launch a REPL an
 
 **Before you start the harvest, make sure that the folder at `s3n://vnproject/data/staging` exists and is empty. The fastest way to delete anything left in that folder is from the AWS admin console's S3 tab.**
 
+Also, double-check that `/mnt/beast` is owned by `ubuntu`: `sudo chown ubuntu /mnt/beast`
+
 Then open a screen and launch your REPL:
 ```shell
 screen -m
