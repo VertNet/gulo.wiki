@@ -54,6 +54,46 @@ From the REPL, get `use` the harvest namespace and run `harvest-all`:
 
 For a small number of resources, this will take a few minutes. If you're harvesting everything, just let it run in its screen until it finishes.
 
+### Statistics views
+For the carrousel on the VertNet portal, we need to generate a few stats about the fully harvested data set. The `gulo.views` namespace handles this for us, and the `gulo.main.RunStats` defmain kicks off all jobs.
+
+To run the stats queries, we need a Hadoop cluster. The command below can be used to launch it.
+
+```bash
+instancecount=5; elastic-mapreduce --create --alive --name dev --availability-zone us-east-1d --ami-version 2.0.5 --instance-group master --instance-type m2.4xlarge --instance-count 1 --bid-price 0.75 --instance-group core --instance-type m2.4xlarge --instance-count $instancecount --bid-price 0.75 --bootstrap-action s3://elasticmapreduce/bootstrap-actions/configurations/latest/memory-intensive --bootstrap-action s3://elasticmapreduce/bootstrap-actions/add-swap --args 2048 --bootstrap-action s3://elasticmapreduce/bootstrap-actions/configure-hadoop --args "-s,mapred.tasktracker.map.tasks.maximum=30,-s,mapred.tasktracker.reduce.tasks.maximum=24,-s,mapred.reduce.tasks=$((24*$instancecount))" --bootstrap-action s3://vnproject/bootstrap-actions/gulo/bootstrap.sh 
+```
+
+Five slave instances gives us a good balance of cost ($0.75 bid price, usually $0.16/hr in practice) and speed, and the `us-east-1d` availability zone has stable spot prices. If `us-east-1d` starts acting up and your cluster won't launch because prices are too high, try `us-east-1e` as a backup or raise the bid price for both master and slave instances. Finally, note that the `bootstrap.sh` script at the end of the command sets up a few convenient commands we'll use below.
+
+Once your cluster is running, you need to configure it for the stats queries. Follow these steps in order:
+
+0. Clone the `gulo` repo from Github. The `gulo` command should be available through `.bashrc`. Run it to clone the repo.
+1. Install leiningen: run `li` (also from `.bashrc`).
+2. Set up credentials: On the instance, [run this](https://gist.github.com/robinkraft/5666682/) bash script. Have your CartoDB and AWS credentials handy for copy/paste.
+3. Get dependencies, compile, and uberjar the repo using the `uj` command (also from `.bashrc`.
+
+Now you're ready to run the stats queries!
+
+Launch a REPL for use with Hadoop: `hadoop jar target/gulo-0.1.0-SNAPSHOT-standalone.jar clojure.main`. Then start the stats queries:
+
+```clojure
+
+(use 'gulo.main)
+(in-ns 'gulo.main)
+
+(RunStats "s3n://vnproject/data/staging/*" "s3n://vnproject/stats")
+```
+
+The results will be stored at `s3n://vnproject/stats` in directories corresponding to the name of the stats queries. Some of the results are a single number (e.g. number of records). Thus most partfiles for those queries will be empty. Look for the one file larger than 70 bytes. The remaining stats (e.g. record count by country) will be scattered across many textline part files. The easiest thing to do in that case is to download all the files using `s3cmd` and `cat` the files into one:
+
+```bash
+cd /tmp/
+s3cmd get s3://vnproject/stats/2013-06-04/total-recs-by-country
+cat total-recs-by-country/part* | sort > total-recs-by-country.txt
+```
+
+And you're done!
+
 ### Bulkloading
 The easiest thing is just to follow the instructions in [`bulkload.sh`](https://github.com/VertNet/webapp/blob/develop/tools/search/bulkload.sh) in the [`webapp`](https://github.com/VertNet/webapp) project.
 
