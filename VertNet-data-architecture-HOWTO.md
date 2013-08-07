@@ -41,18 +41,20 @@ screen -m
 lein repl
 ```
 
-From the REPL, get `use` the harvest namespace and run `harvest-all`:
+From the REPL, `use` the harvest namespace, sync the resource tables (if necessary), then run `harvest-all`:
 ```clojure
 (use 'gulo.harvest)
 (in-ns 'gulo.harvest)
 
+(sync-resource-table)
 (harvest-all "/mnt/beast" "vnproject" "data/staging")
 ;; "/mnt/beast" is the local output location
 ;; "vnproject" is the S3 bucket to move data to
 ;; "data/staging" is the place you'll be storing the output data
 ```
+You can also use the `:sync` flag with `harvest-all`, but it's not a bad idea to make sure everything worked correctly before launching a long harvesting process.
 
-For a small number of resources, this will take a few minutes. If you're harvesting everything, just let it run in its screen until it finishes.
+For a small number of resources, harvesting will take a few minutes. If you're harvesting everything, just let it run in its screen until it finishes.
 
 ### Statistics views
 For the carrousel on the VertNet portal, we need to generate a few stats about the fully harvested data set. The `gulo.views` namespace handles this for us, and the `gulo.main.RunStats` defmain kicks off all jobs.
