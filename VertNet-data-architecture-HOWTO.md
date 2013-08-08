@@ -59,7 +59,7 @@ From the REPL, `use` the harvest namespace, sync the resource tables (if necessa
 ```
 The output will be uploaded to Google Cloud Storage via a [python](https://github.com/VertNet/gulo/blob/develop/dev/send_to_gcs.py) script.
 
-You can also use the `:sync` flag with `harvest-all`, but it's not a bad idea to make sure everything worked correctly before launching a long harvesting process.
+You can also use the `:sync` flag with `harvest-all`, but it's not a bad idea to make sure syncing worked correctly before launching a long harvesting process.
 
 For a small number of resources, harvesting will take a few minutes. If you're harvesting everything, just let it run in its screen until it finishes.
 
