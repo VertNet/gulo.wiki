@@ -29,9 +29,9 @@ If you want to rebuild the VertNet AMI from scratch, launch a generic Ubuntu 12.
 The only difference is the AMI id. Once it's running, use the [ec2-bootstrap](https://github.com/VertNet/gulo/blob/develop/dev/bootstrap.sh) script to configure the machine, including installing Java and a few handy utility programs, cloning project files, etc. You must be present for the end of the script so that you can supply the required AWS and CartoDB credentials.
 
 ### Harvesting
-Once you have your instance running and configured, you need to launch a REPL and kick off harvesting.
+Once you have your instance running and configured, *be sure to update Gulo: `git pull origin develop`*. 
 
-Also, double-check that the EBS volume is mounted to `/mnt/beast` and is owned by `ubuntu`:
+Then, double-check that the EBS volume is mounted to `/mnt/beast` and is owned by `ubuntu`.
 
 ```shell
 sudo mkdir /mnt/beast
@@ -41,6 +41,7 @@ sudo chown ubuntu:ubuntu /mnt/beast
 ```
 
 Then open a screen and launch your REPL:
+
 ```shell
 screen -m
 lein repl
