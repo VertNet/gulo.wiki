@@ -22,6 +22,8 @@ You can also launch it from the EC2 admin console. For any options not specified
 
 To get the DNS address of your instance, run `ec2-describe-instances -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY`.
 
+Login using something like this: `ssh -i ~/.ssh/vertnet.pem ubuntu@ec2-23-21-26-157.compute-1.amazonaws.com`.
+
 ### Rebuilding the VertNet AMI
 
 If you want to rebuild the VertNet AMI from scratch, launch a generic Ubuntu 12.0.4 machine:
