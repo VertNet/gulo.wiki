@@ -6,12 +6,12 @@
 ### Launching EC2 instance with VertNet AMI
 Assuming you've go the ec2 tools installed, you can launch the harvest/bulkload instance in one go:
 
-`ec2-run-instances ami-8b84f5e2 -n 1 -k vertnet --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY`
+`ec2-run-instances ami-5cebac35 -n 1 -k vertnet --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY`
 
 Here's that translated into words:  
   
 `ec2-run-instances` - command line tool for launching an instance  
-`ami-8b84f5e2` - the harvest/bulkload AMI, all configured and ready to go  
+`ami-5cebac35` - the harvest/bulkload AMI, all configured and ready to go  
 `-n 1` - number of instances  
 `-k vertnet` - keypair name - corresponds to the file `vertnet.pem` that you'll need later to log in  
 `--instance-type m3.xlarge` - instance type chosen for optimized bulkloading  
@@ -28,7 +28,7 @@ Login using something like this: `ssh -i ~/.ssh/vertnet.pem ubuntu@ec2-23-21-26-
 
 If you want to rebuild the VertNet AMI from scratch, launch a generic Ubuntu 12.0.4 machine:
 
-`ec2-run-instances ami-d0f89fb9 -n 1 -k vertnet --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY`
+`ec2-run-instances ami-5cebac35 -n 1 -k vertnet --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY`
 
 The only difference is the AMI id. Once it's running, use the [ec2-bootstrap](https://github.com/VertNet/gulo/blob/develop/dev/bootstrap.sh) script to configure the machine, including installing Java and a few handy utility programs, cloning project files, etc. You must be present for the end of the script so that you can supply the required AWS and CartoDB credentials.
 
