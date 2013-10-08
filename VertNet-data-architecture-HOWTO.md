@@ -63,7 +63,9 @@ From the REPL, `use` the harvest namespace, sync the resource tables (if necessa
 
 To process only a few resources, it's easiest just to store them in a text file, one to a line. Then call `(harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")`. If you have the resource list in your REPL, use `:path-coll` and pass in the collection to `harvest-all`.
 
-The output will be uploaded to Google Cloud Storage via a [python](https://github.com/VertNet/gulo/blob/develop/dev/send_to_gcs.py) script.
+The output will be uploaded to Google Cloud Storage via a [python](https://github.com/VertNet/gulo/blob/develop/dev/send_to_gcs.py) script. Look here for the current staging location:
+
+`https://cloud.google.com/console#/project/522126137979/storage/vn-staging/data/`
 
 You can also use the `:sync` flag with `harvest-all`, but it's not a bad idea to make sure syncing worked correctly before launching a long harvesting process.
 
