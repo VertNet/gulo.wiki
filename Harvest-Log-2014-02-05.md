@@ -20,7 +20,8 @@ dev:tools tuco$ cd ..
 dev:webapp tuco$ appcfg.py update -V tuco .
 11:44 AM Application: vertnet-portal; version: tuco (was: dev)
 11:44 AM Host: appengine.google.com
-****************************************************************
+
+
 There is a new release of the SDK available.
 -----------
 Latest SDK:
