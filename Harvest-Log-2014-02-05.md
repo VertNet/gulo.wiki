@@ -23,7 +23,6 @@ dev:webapp tuco$ appcfg.py update -V tuco .
 
 
 There is a new release of the SDK available.
------------
 Latest SDK:
 api_versions: ['1']
 release: 1.8.9
