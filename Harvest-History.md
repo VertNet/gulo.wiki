@@ -1,3 +1,91 @@
+### 2014-03-27 16:57:00
+AWS starting charges: $17.50 
+Created new instance in Zone us-east-1b.
+Created extra 50GB Standard Volume and attached it.
+Before: df .
+Filesystem     1K-blocks   Used Available Use% Mounted on
+/dev/xvdf       51606140 184268  48800432   1% /mnt/beast
+
+Sync'd 134 resources from resource_staging.
+
+Created ~/resource_list.txt with the following:
+http://iptsnomnh.cloudapp.net:8080/ipt/resource.do?r=eggs
+http://iptsnomnh.cloudapp.net:8080/ipt/resource.do?r=nest
+http://gbif.rom.on.ca:8180/ipt/resource.do?r=vposteology
+http://gbif.rom.on.ca:8180/ipt/resource.do?r=herps
+http://gbif.rom.on.ca:8180/ipt/resource.do?r=fishes
+http://gbif.rom.on.ca:8180/ipt/resource.do?r=mamm
+http://gbif.rom.on.ca:8180/ipt/resource.do?r=birdsnonpass
+http://gbif.rom.on.ca:8180/ipt/resource.do?r=birdspass
+http://ipt.vertnet.org:8080/ipt/resource.do?r=cumv_rept
+http://ipt.vertnet.org:8080/ipt/resource.do?r=cumv_bird
+http://ipt.vertnet.org:8080/ipt/resource.do?r=cumv_fish
+http://ipt.vertnet.org:8080/ipt/resource.do?r=cumv_amph
+http://ipt.vertnet.org:8080/ipt/resource.do?r=cumv_mamm
+http://ipt.vertnet.org:8080/ipt/resource.do?r=dmns_mamm
+http://ipt.vertnet.org:8080/ipt/resource.do?r=dmns_bird
+http://ipt.vertnet.org:8080/ipt/resource.do?r=mlz_bird
+http://ipt.vertnet.org:8080/ipt/resource.do?r=mlz_mamm
+http://ipt.vertnet.org:8080/ipt/resource.do?r=msb_mamm
+http://ipt.vertnet.org:8080/ipt/resource.do?r=msbobs_mamm
+http://ipt.vertnet.org:8080/ipt/resource.do?r=msb_bird
+http://ipt.vertnet.org:8080/ipt/resource.do?r=mvz_mammal
+http://ipt.vertnet.org:8080/ipt/resource.do?r=mvzobs_mammal
+http://ipt.vertnet.org:8080/ipt/resource.do?r=mvzobs_herp
+http://ipt.vertnet.org:8080/ipt/resource.do?r=mvzobs_bird
+http://ipt.vertnet.org:8080/ipt/resource.do?r=mvz_herp
+http://ipt.vertnet.org:8080/ipt/resource.do?r=mvz_egg
+http://ipt.vertnet.org:8080/ipt/resource.do?r=mvz_bird
+http://ipt.vertnet.org:8080/ipt/resource.do?r=mvz_hild
+http://ipt.vertnet.org:8080/ipt/resource.do?r=uam_herp
+http://ipt.vertnet.org:8080/ipt/resource.do?r=uam_fish
+http://ipt.vertnet.org:8080/ipt/resource.do?r=uamobs_mamm
+http://ipt.vertnet.org:8080/ipt/resource.do?r=uam_es
+http://ipt.vertnet.org:8080/ipt/resource.do?r=uam_mamm
+http://ipt.vertnet.org:8080/ipt/resource.do?r=uam_bird
+http://ipt.vertnet.org:8080/ipt/resource.do?r=uwbm_herp
+http://ipt.vertnet.org:8080/ipt/resource.do?r=uwymv_mamm
+http://ipt.vertnet.org:8080/ipt/resource.do?r=uwymv_herp
+http://ipt.vertnet.org:8080/ipt/resource.do?r=uwymv_bird
+http://ipt.vertnet.org:8080/ipt/resource.do?r=wnmu_fish
+http://ipt.vertnet.org:8080/ipt/resource.do?r=wnmu_bird
+http://ipt.vertnet.org:8080/ipt/resource.do?r=wnmu_mamm
+http://ipt.nhm.ku.edu/ipt/resource.do?r=kubi_mammals
+http://ipt.nhm.ku.edu/ipt/resource.do?r=kubi_ichthyology
+http://ipt.nhm.ku.edu/ipt/resource.do?r=kubi_ichthyology_tissue
+http://hymfiles.biosci.ohio-state.edu:8080/ipt/resource.do?r=osum-mammals
+http://hymfiles.biosci.ohio-state.edu:8080/ipt/resource.do?r=osum-amphibians
+http://hymfiles.biosci.ohio-state.edu:8080/ipt/resource.do?r=osum-fish
+http://hymfiles.biosci.ohio-state.edu:8080/ipt/resource.do?r=osum-reptiles
+http://ipt.vertnet.org:8080/ipt/resource.do?r=dmnh_birds
+http://ipt.vertnet.org:8080/iptstrays/resource.do?r=nmnh_vert_paleo
+
+"Harvesting 50 resources"
+Harvested through KU Fish, then...
+"Done harvesting kubi_ichthyology_tissue"
+"Copying /mnt/beast/2014-03-27/kubi_ichthyology_tissue-49c54fcf-d672-49cb-86ed-6e1e157f9ba4 to gs://vertnet-harvesting/data/2014-03-27/"
+"Downloading records from http://hymfiles.biosci.ohio-state.edu:8080/ipt/resource.do?r=osum-mammals"
+"Error harvesting" "http://hymfiles.biosci.ohio-state.edu:8080/ipt/resource.do?r=osum-mammals" "The archive given is a folder with more or less than 1 data files having a txt or csv suffix"
+"ERROR: Resource http://hymfiles.biosci.ohio-state.edu:8080/ipt/resource.do?r=osum-mammals (The archive given is a folder with more or less than 1 data files having a txt or csv suffix)"
+UnsupportedArchiveException The archive given is a folder with more or less than 1 data files having a txt or csv suffix  org.gbif.dwc.text.ArchiveFactory.openArchive (ArchiveFactory.java:318)
+
+Removed all harvested resources from resource_list.txt and removed OSUM Mammals as well. Then ran harvester again:
+
+"Harvesting 5 resources"
+Harvested DMNH and NMNH Vert Paleo, then failed on OSUM Amphibians. Abandoning all OSUM resources until they can be fixed.
+
+Then added NMNH Herps and NMNH Mammals to resource_list.txt and ran the harvester again to see if it will process these two resources.
+
+"Harvesting 2 resources"
+Failed to do either one. Timing out and logging off server.
+
+After harvest, without the above resources, df. shows:
+Filesystem     1K-blocks     Used Available Use% Mounted on
+/dev/xvdf       51606140 10910508  38074192  23% /mnt/beast
+
+AWS charges after harvest:
+
+
 ### 2014-03-12 15:32:00
 AWS starting charges: $0.16 
 Created new instance in Zone us-east-1c.
