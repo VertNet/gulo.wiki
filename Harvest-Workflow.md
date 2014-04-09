@@ -50,7 +50,7 @@ cd gulo
 lein repl
 (use 'gulo.harvest)
 (in-ns 'gulo.harvest)
-user=> (in-ns 'gulo.harvest)
+(in-ns 'gulo.harvest)
 ```
 If no errors, done. Terminate the EC2 instance.
 
