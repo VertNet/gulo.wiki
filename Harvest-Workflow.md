@@ -1,3 +1,55 @@
+### Quick Guide
+Start EC2 Instance:
+```bash
+ec2-run-instances ami-5cebac35 -n 1 -k vn2013-12-17 --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
+```
+
+Log in to EC2 instance:
+```bash
+ssh -i ~/.ssh/vn2013-12-17.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
+```
+
+Bootstrap the instance with software needed for harvest:
+```bash
+curl -O https://raw.github.com/VertNet/gulo/develop/dev/bootstrap.sh
+chmod a+x bootstrap.sh
+./bootstrap.sh
+```
+
+Get the latest harvesting code:
+```bash
+cd gulo
+git checkout develop
+git pull origin
+```
+
+Configure Google Cloud Storage access to harvest into:
+```bash
+gsutil config
+```
+Follow the instructions given, use the authentication code for the project_id "vertnet-project".
+
+Create the list of resources to harvest: 
+```bash
+vim /home/ubuntu/resource_list.txt
+```
+
+Add resources, one per line. For example:
+```bash
+http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals. 
+```
+
+Ready to harvest:
+```
+cd gulo
+lein repl
+(use 'gulo.harvest)
+(in-ns 'gulo.harvest)
+user=> (in-ns 'gulo.harvest)
+```
+If no errors, done. Terminate the EC2 instance.
+
+### Harvesting Details
 Harvesting begins with the content of the resource_staging table in CartoDB. This table is updated manually as new resources become harvestable. The table is used by gulo to harvest metadata from the urls of IPTs (ipt=true) and construct the resource table in CartoDB, from which the harvest is done and from which the portal stats derive.
 
 CartoDB user: vertnet
@@ -75,7 +127,6 @@ curl -O https://raw.github.com/VertNet/gulo/develop/dev/bootstrap.sh
 chmod a+x bootstrap.sh
 ./bootstrap.sh
 ```
-Question: There is also an ec2-bootstrap.sh on GitHub. What is that for?
 
 At this point there should be a folder called gulo. Make sure that has the latest code:
 ```bash
