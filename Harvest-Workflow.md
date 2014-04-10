@@ -1,3 +1,5 @@
+Index Workflow: https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow
+
 ### Quick Guide
 Start EC2 Instance:
 ```bash
