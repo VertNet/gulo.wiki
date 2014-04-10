@@ -46,6 +46,8 @@ Add resources, one per line. For example:
 http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals. 
 ```
 
+If there is space on the default 40GB drive (11.33kb per record, 11GB per million records, 26% of the default drive is taken by the system).
+
 Ready to harvest:
 ```
 lein repl
