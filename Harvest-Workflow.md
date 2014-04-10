@@ -48,7 +48,6 @@ http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals.
 
 Ready to harvest:
 ```
-cd gulo
 lein repl
 (use 'gulo.harvest)
 (in-ns 'gulo.harvest)
