@@ -7,9 +7,8 @@ ec2-run-instances ami-5cebac35 -n 1 -k vn2013-12-17 --instance-type m3.xlarge -O
 ```
 
 Find the instance IP address at:
-```bash
+
 https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:
-```
 
 Log in to EC2 instance:
 ```bash
