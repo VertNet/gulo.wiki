@@ -20,6 +20,12 @@ Log in to EC2 instance:
 ssh -i ~/.ssh/vn2013-12-17.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
 ```
 
+Look to see what is in /mnt/beast already. If there, where is it coming from? Clean it with 
+```bash
+cd /mnt/beast
+rm -r *
+```
+
 Bootstrap the instance with software needed for harvest:
 ```bash
 curl -O https://raw.github.com/VertNet/gulo/develop/dev/bootstrap.sh
