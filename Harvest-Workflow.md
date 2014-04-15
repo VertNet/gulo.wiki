@@ -66,7 +66,9 @@ lein repl
 (in-ns 'gulo.harvest)
 (harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
 ```
-If no errors, done. Terminate the EC2 instance.
+If no errors, done. Terminate the EC2 instance and go index that puppy.
+
+https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow
 
 ### Harvesting Details
 Harvesting begins with the content of the resource_staging table in CartoDB. This table is updated manually as new resources become harvestable. The table is used by gulo to harvest metadata from the urls of IPTs (ipt=true) and construct the resource table in CartoDB, from which the harvest is done and from which the portal stats derive.
