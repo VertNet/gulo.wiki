@@ -1,6 +1,11 @@
 Index Workflow: https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow
 
 ### Quick Guide
+
+Cost before:
+
+https://portal.aws.amazon.com/gp/aws/developer/account?ie=UTF8&action=activity-summary
+
 Start EC2 Instance:
 ```bash
 ec2-run-instances ami-5cebac35 -n 1 -k vn2013-12-17 --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
