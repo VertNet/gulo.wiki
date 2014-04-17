@@ -24,7 +24,7 @@ Look to see what is in /mnt/beast already. If there, where is it coming from? Cl
 ```bash
 cd /mnt/beast
 rm -r *
-cd /home/ubuntu/gulo
+cd /home/ubuntu
 ```
 
 Bootstrap the instance with software needed for harvest:
