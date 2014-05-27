@@ -37,7 +37,7 @@ git pull origin
 Bootstrap the instance with software needed for harvest:
 ```bash
 cd /home/ubuntu
-cp /gulo/dev/bootstrap.sh .
+cp /home/ubuntu/gulo/dev/bootstrap.sh .
 chmod a+x bootstrap.sh
 ./bootstrap.sh
 ```
