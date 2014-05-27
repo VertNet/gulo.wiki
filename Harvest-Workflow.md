@@ -29,13 +29,14 @@ cd /home/ubuntu
 
 Get the latest harvesting code:
 ```bash
-cd gulo
+cd /home/ubuntu/gulo
 git checkout develop
 git pull origin
 ```
 
 Bootstrap the instance with software needed for harvest:
 ```bash
+cd /home/ubuntu
 cp /gulo/dev/bootstrap.sh .
 chmod a+x bootstrap.sh
 ./bootstrap.sh
@@ -61,6 +62,7 @@ If there is space on the default 40GB drive (11.33kb per record, 11GB per millio
 
 Ready to harvest:
 ```
+cd /home/ubuntu/gulo
 lein repl
 (use 'gulo.harvest)
 (in-ns 'gulo.harvest)
