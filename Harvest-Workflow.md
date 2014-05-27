@@ -4,7 +4,7 @@ Index Workflow: https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow
 
 Cost before:
 
-https://portal.aws.amazon.com/gp/aws/developer/account?ie=UTF8&action=activity-summary
+https://console.aws.amazon.com/billing/home?#/
 
 Start EC2 Instance:
 ```bash
