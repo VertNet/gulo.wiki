@@ -27,18 +27,18 @@ rm -r *
 cd /home/ubuntu
 ```
 
-Bootstrap the instance with software needed for harvest:
-```bash
-curl -O https://raw.github.com/VertNet/gulo/develop/dev/bootstrap.sh
-chmod a+x bootstrap.sh
-./bootstrap.sh
-```
-
 Get the latest harvesting code:
 ```bash
 cd gulo
 git checkout develop
 git pull origin
+```
+
+Bootstrap the instance with software needed for harvest:
+```bash
+cp /gulo/dev/bootstrap.sh .
+chmod a+x bootstrap.sh
+./bootstrap.sh
 ```
 
 Configure Google Cloud Storage access to harvest into:
