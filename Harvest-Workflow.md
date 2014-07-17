@@ -66,6 +66,7 @@ cd /home/ubuntu/gulo
 lein repl
 (use 'gulo.harvest)
 (in-ns 'gulo.harvest)
+(sync-resource-table)
 (harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
 ```
 If no errors, done. Terminate the EC2 instance and go index that puppy.
