@@ -1,5 +1,7 @@
 Index Workflow: https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow
 
+Task Queue Status: http://indexer.vertnet-portal.appspot.com/mapreduce/status
+
 ### Quick Guide
 
 Cost before:
