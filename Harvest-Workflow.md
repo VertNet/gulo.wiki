@@ -1,5 +1,7 @@
 Index Workflow: https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow
 
+Index History: https://vertnet.cartodb.com/tables/index_history/table
+
 Task Queue Status: http://indexer.vertnet-portal.appspot.com/mapreduce/status
 
 ### Quick Guide
