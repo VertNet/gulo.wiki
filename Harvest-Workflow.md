@@ -50,7 +50,7 @@ Configure Google Cloud Storage access to harvest into:
 ```bash
 gsutil config
 ```
-Follow the instructions given, use the authentication code for the project_id "vertnet-project".
+Follow the instructions given, use the authentication code for the project_id "vertnet-portal".
 
 Create the list of resources to harvest: 
 ```bash
