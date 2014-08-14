@@ -1,3 +1,5 @@
+Much on this page is out of date. Use the Harvest Workflow document instead to understand how harvesting is accomplished.
+
 # Overview
 
 Gulo can be run locally with small data sets using the REPL or on a Hadoop cluster with big data. This wiki page describes how to run it manually on [Amazon Elastic MapReduce](http://aws.amazon.com/elasticmapreduce). Down the road we'll ride on [pallet](https://github.com/pallet/pallet) for automated provisioning and deployment.
