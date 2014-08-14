@@ -1,7 +1,17 @@
-###VertNet Portal 
+### VertNet Portal 
 Wiki: https://github.com/VertNet/webapp/wiki
 
-### Harvesting
-Harvest Workflow: https://github.com/VertNet/gulo/wiki/Harvest-Workflow
+### Migrating
+* Migration History: https://vertnet.cartodb.com/tables/resource_staging (migrator column)
 
-Harvest History: https://github.com/VertNet/gulo/wiki/Harvest-History
+### Harvesting
+* Harvest Workflow: https://github.com/VertNet/gulo/wiki/Harvest-Workflow
+* Harvest History: https://vertnet.cartodb.com/tables/resource_staging (harvestfolder column)
+
+### Indexing
+* Index Workflow: https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow 
+* Index List: https://github.com/VertNet/dwc-indexer/wiki/Index-List
+
+### Index History
+* https://github.com/VertNet/dwc-indexer/wiki/Index-History
+* https://vertnet.cartodb.com/tables/index_history
