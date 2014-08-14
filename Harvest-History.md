@@ -1,3 +1,5 @@
+The harvesting history is no longer tracked, per se. Instead, we track harvest and indexing information in the CartoDB tables https://vertnet.cartodb.com/tables/resource_staging and https://vertnet.cartodb.com/tables/index_history.
+
 ### 2014-03-27 16:57:00
 AWS starting charges: $17.50 
 Created new instance in Zone us-east-1b.
