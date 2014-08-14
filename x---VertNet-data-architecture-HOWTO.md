@@ -1,3 +1,5 @@
+Much on this architecture page is obsolete. Use the Harvest workflow document instead to understand how harvesting is accomplished.
+
 ### Good to have installed/configured
 * ec2 command line tools: download and install from `http://aws.amazon.com/developertools/351`
 * `echo "export AWS_ACCESS_KEY=<vertnet key>" >> ~/.bashrc` - make sure to include the vertnet key
