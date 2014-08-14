@@ -1,3 +1,5 @@
+This page may be out of date. Needs investigation and better documentation.
+
 [This page](http://thrift.apache.org/docs/BuildingFromSource/) has official instructions for installing thrift. But it really just comes down to this:
 
 ```shell
