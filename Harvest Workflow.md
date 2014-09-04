@@ -123,10 +123,10 @@ If you get an error such as the following,
 ```bash
 Missing argument for option:O (use -h for usage)
 ```
-the access key variables have not been sourced. Make sure the variables are in ~./bashrc and then
+the access key variables have not been sourced. Make sure the variables are in ~/.bashrc and then
 
 ```bash
-source ~./bashrc
+source ~/.bashrc
 ```
 
 Make note of the charges on the EC2 account in order to get the difference after harvesting. Note charges are for instance time, mostly, at $0.45 per hour.
