@@ -12,12 +12,12 @@ https://console.aws.amazon.com/billing/home?#/
 
 Start EC2 Instance:
 ```bash
-ec2-run-instances ami-5cebac35 -n 1 -k vn2013-12-17 --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
+ec2-run-instances ami-5cebac35 -n 1 -k vertnetjrw --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
 ```
 
 Log in to EC2 instance:
 ```bash
-ssh -i ~/.ssh/vn2013-12-17.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
+ssh -i ~/.ssh/vertnetjrw.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
 ```
 
 Find the instance IP address at:
@@ -101,7 +101,7 @@ https://console.aws.amazon.com/ec2/v2/home?region=us-east-1
 
 Go to key pairs panel. For a new access point (new dev machine, for example), click on Create Key Pair. Give it a new name. Will download the private key to the file named [keyname].pem on the machine you're logged in from. Move the file to the folder ~/.ssh and change the permissions of the .pem file specifically to read/write for the user only:
 ```bash
-chmod 0600 ~/.ssh/vn2013-12-17.pem
+chmod 0600 ~/.ssh/vertnetjrw.pem
 ```
 For further reference see:
 http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html
@@ -147,7 +147,7 @@ ec2-50-19-163-49.compute-1.amazonaws.com
 
 ssh into that instance using the key pair name, user ubuntu, and DNS entry:
 ```bash
-ssh -i ~/.ssh/vn2013-12-17.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
+ssh -i ~/.ssh/vertnetjrw.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
 ```
 Once logged in, from the home directory, bootstrap the instance with software needed for harvest:
 ```bash
