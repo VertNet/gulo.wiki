@@ -22,7 +22,7 @@ ssh -i ~/.ssh/vertnetjrw.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
 
 Find the instance IP address at:
 
-https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:
+[https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:]
 
 Look to see what is in /mnt/beast already. If there, where is it coming from? Clean it with 
 ```bash
