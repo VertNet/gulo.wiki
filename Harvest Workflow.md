@@ -38,6 +38,17 @@ git checkout develop
 git pull origin
 ```
 
+Note: To harvest for the index-2014-03-12, which uses the 2013 version of the Darwin Core and is meant for the portal as of 2014-12-22, get the earlier version of the harvesting code:
+```bash
+cd /home/ubuntu/gulo
+git checkout dwc2013
+git pull origin dwc2013
+```
+
+Check to be sure that gulo/project.clj contains the reference to the older SNAPSHOT of the Darwin Core Archive Reader:
+```
+[dwca-reader-clj "0.8.0-SNAPSHOT"]
+```
 Bootstrap the instance with software needed for harvest:
 ```bash
 cd /home/ubuntu
@@ -67,13 +78,13 @@ If there is space on the default 40GB drive (11.33kb per record, 11GB per millio
 If there have been changes to the Darwin Core Reader that need to be incorporated, update the dwca-read-clj project (https://github.com/VertNet/dwca-reader-clj) to use the latest snapshot of the Darwin Core Reader in https://github.com/VertNet/dwca-reader-clj/blob/develop/project.clj,
 
 ```
-                 [org.gbif/dwca-reader "1.19-SNAPSHOT"]
+                 [org.gbif/dwca-reader "1.20-SNAPSHOT"]
 ```
 
  then set the snapshot of dwca-reader-clj in the file gulo/project.clj
 
 ```
-                 [dwca-reader-clj "0.10.0-SNAPSHOT"]
+                 [dwca-reader-clj "0.10.1-SNAPSHOT"]
 ```
 Ready to harvest:
 ```
