@@ -40,16 +40,6 @@ gsutil config
 ```
 Follow the instructions given, use the authentication code for the project_id "vertnet-portal".
 
-Create the list of resources to harvest: 
-```bash
-vim /home/ubuntu/resource_list.txt
-```
-
-Add resources, one per line. For example:
-```bash
-http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals. 
-```
-
 Get the latest harvesting code:
 ```bash
 cd /home/ubuntu/gulo
@@ -82,6 +72,16 @@ If there have been changes to the Darwin Core Reader that need to be incorporate
 ```
 
 If there is space on the default 40GB drive (11.33kb per record, 11GB per million records, 26% of the default drive is taken by the system).
+
+Create the list of resources to harvest: 
+```bash
+vim /home/ubuntu/resource_list.txt
+```
+
+Add resources, one per line. For example:
+```bash
+http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals. 
+```
 
 Ready to harvest:
 ```
