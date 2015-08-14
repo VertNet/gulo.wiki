@@ -15,6 +15,19 @@ Start EC2 Instance:
 ec2-run-instances ami-5cebac35 -n 1 -k vertnetjrw --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
 ```
 
+If the variables AWS_ACCESS_KEY and AWS_SECRET_KEY are not defined, create entries for these in .bashrc such as:
+
+```
+export AWS_ACCESS_KEY=[20 character Amazon Web Services Access Key]
+export AWS_SECRET_KEY=[41 character secret key for Amazon Web Services]
+```
+
+and then run:
+
+```
+source ~/.bashrc
+```
+
 Log in to EC2 instance:
 ```bash
 ssh -i ~/.ssh/vertnetjrw.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
