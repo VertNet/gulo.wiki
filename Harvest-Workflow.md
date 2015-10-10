@@ -72,16 +72,16 @@ Check to be sure that gulo/project.clj contains the reference to the older SNAPS
 [dwca-reader-clj "0.8.0-SNAPSHOT"]
 ```
 
-If there have been changes to the Darwin Core Reader that need to be incorporated, update the dwca-read-clj project (https://github.com/VertNet/dwca-reader-clj) to use the latest snapshot of the Darwin Core Reader in https://github.com/VertNet/dwca-reader-clj/blob/develop/project.clj,
+If there have been changes to the Darwin Core Reader that need to be incorporated, update the dwca-reader2-clj project (https://github.com/VertNet/dwca-reader-clj) to use the latest release of the Darwin Core Reader in https://github.com/VertNet/dwca-reader-clj/blob/develop/project.clj,
 
 ```
                  [org.gbif/dwca-reader "1.20-SNAPSHOT"]
 ```
 
- then set the snapshot of dwca-reader-clj in the file gulo/project.clj
+ then set the release of dwca-reader2-clj in the file gulo/project.clj to point to the latest clojars at https://clojars.org/dwca-reader2-clj/dwca-reader-clj
 
 ```
-                 [dwca-reader-clj "0.10.1-SNAPSHOT"]
+                 [dwca-reader2-clj/dwca-reader-clj "0.20-SNAPSHOT"]
 ```
 
 If there is space on the default 40GB drive (11.33kb per record, 11GB per million records, 26% of the default drive is taken by the system).
