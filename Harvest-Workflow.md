@@ -15,7 +15,13 @@ Start EC2 Instance:
 ec2-run-instances ami-5cebac35 -n 1 -k vertnetjrw --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
 ```
 
-If the variables AWS_ACCESS_KEY and AWS_SECRET_KEY are not defined, create entries for these in .bashrc such as:
+If you get a message such as 
+
+```
+Missing argument for option:O (use -h for usage)
+```
+
+then the variables AWS_ACCESS_KEY and AWS_SECRET_KEY are not defined, create entries for these in .bashrc such as:
 
 ```
 export AWS_ACCESS_KEY=[20 character Amazon Web Services Access Key]
