@@ -108,9 +108,15 @@ cd /home/ubuntu/gulo
 lein repl
 (use 'gulo.harvest)
 (in-ns 'gulo.harvest)
-(sync-resource-table)
 (harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
 ```
+
+If you need to synchronize the resource table in CartoDB with the resource_staging table and the latest metadata from the IPT resources registered there, do the following before harvest-all:
+
+```
+(sync-resource-table)
+```
+
 If no errors, done. Terminate the EC2 instance and go index that puppy.
 
 https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow
