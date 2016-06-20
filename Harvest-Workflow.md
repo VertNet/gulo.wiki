@@ -106,6 +106,10 @@ Ready to harvest:
 ```
 cd /home/ubuntu/gulo
 lein repl
+```
+
+Once lein is running:
+```
 (use 'gulo.harvest)
 (in-ns 'gulo.harvest)
 (harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
