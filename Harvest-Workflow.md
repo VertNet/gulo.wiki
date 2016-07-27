@@ -121,9 +121,21 @@ If you need to synchronize the resource table in CartoDB with the resource_stagi
 (sync-resource-table)
 ```
 
-If no errors, done. Terminate the EC2 instance and go index that puppy.
+If no errors, done. Terminate the EC2 instance.
 
-https://github.com/VertNet/dwc-indexer/wiki/Index-Workflow
+The harvester writes files to Google Cloud Storage at:
+
+https://cloud.google.com/console/project/apps~vertnet-portal/storage/vertnet-harvesting/data/ 
+
+The harvester automatically makes a folder named for the date the harvest was begun, such as:
+
+https://cloud.google.com/console/project/apps~vertnet-portal/storage/vertnet-harvesting/data/2016-07-15/
+
+Folders are made for each harvested data set using a concatenation of the icode field in the CartoDB resource table and the resource short name extracted from the url field in the CartoDB resource table, to create a folder such as:
+
+vertnet-harvesting/data/2016-07-15/AM-am_all
+
+Within the folder for the resource are one or more files that have been split into 10000 or less records and prepared for post-harvest processing (https://github.com/VertNet/post-harvest-processor). These files have the usual names from a split command (aa, ab, ac, etc.).
 
 ### Harvesting Details
 Harvesting begins with the content of the resource_staging table in CartoDB. This table is updated manually as new resources become harvestable. The table is used by gulo to harvest metadata from the urls of IPTs (ipt=true) and construct the resource table in CartoDB, from which the harvest is done and from which the portal stats derive.
