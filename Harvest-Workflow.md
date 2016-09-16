@@ -62,7 +62,7 @@ Follow the instructions given, use the authentication code for the project_id "v
 Get the latest harvesting code:
 ```bash
 cd /home/ubuntu/gulo
-git checkout develop
+git checkout master
 git pull origin
 ```
 
@@ -78,7 +78,7 @@ Check to be sure that gulo/project.clj contains the reference to the older SNAPS
 [dwca-reader-clj "0.8.0-SNAPSHOT"]
 ```
 
-If there have been changes to the Darwin Core Reader that need to be incorporated, update the dwca-reader2-clj project (https://github.com/VertNet/dwca-reader-clj) to use the latest release of the Darwin Core Reader in https://github.com/VertNet/dwca-reader-clj/blob/develop/project.clj,
+If there have been changes to the Darwin Core Reader that need to be incorporated, update the dwca-reader2-clj project (https://github.com/VertNet/dwca-reader-clj) to use the latest release of the Darwin Core Reader in https://github.com/VertNet/dwca-reader-clj/blob/master/project.clj,
 
 ```
                  [org.gbif/dwca-reader "1.20-SNAPSHOT"]
@@ -211,7 +211,7 @@ ssh -i ~/.ssh/vertnetjrw.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
 ```
 Once logged in, from the home directory, bootstrap the instance with software needed for harvest:
 ```bash
-curl -O https://raw.github.com/VertNet/gulo/develop/dev/bootstrap.sh
+curl -O https://raw.github.com/VertNet/gulo/master/dev/bootstrap.sh
 chmod a+x bootstrap.sh
 ./bootstrap.sh
 ```
@@ -219,7 +219,7 @@ chmod a+x bootstrap.sh
 At this point there should be a folder called gulo. Make sure that has the latest code:
 ```bash
 cd gulo
-git checkout develop
+git checkout master
 git pull origin
 ```
 The default Amazon Machine Image (AMI) has two volumes, of 8GB and 40GB respectively. 40GB is not enough for a full harvest. As of 14 Nov 2013, with 108 resources and 9.5M records consisting of 21.14GB, 100GB of disk space was sufficient. If space is a problem during harvest, errors will occur such as the following:
@@ -250,7 +250,7 @@ http://ipt.vertnet.org:8080/ipt/resource.do?r=ccber_mammals.
 Ready to harvest:
 ```
 cd gulo
-git checkout develop
+git checkout master
 git pull origin
 (screen -m)
 lein repl
