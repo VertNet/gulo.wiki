@@ -109,7 +109,7 @@ If you need to synchronize the resource table in CartoDB with the resource_stagi
 (sync-resource-table)
 ```
 
-Note: If any resource log " records found." without a count, the most likely cause is a mismatch between the url given in the resource_list.txt file and the Carto url fields in resource. The IPT resolves the endpoints with "resource?r=" and "resource.do?r=" to the same location. If the urls do not match exactly, gulo can't get the information out of the resource table in Carto, and the resource harvest is compromised. Make sure the urls match. A good convention is to always use the pattern "resource?r=" without the ".do"
+Note: If any resource log shows " records found" without a count or any Google Cloud Storage folder for a dataset starts with "null", the most likely cause is a mismatch between the url given in the resource_list.txt file and the Carto url fields in resource. The IPT resolves the endpoints with "resource?r=" and "resource.do?r=" to the same location. If the urls do not match exactly, gulo can't get the information out of the resource table in Carto, and the resource harvest is compromised. Make sure the urls match. A good convention is to always use the pattern "resource?r=" without the ".do"
 
 If no errors, done. Terminate the EC2 instance.
 
