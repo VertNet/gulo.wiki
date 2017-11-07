@@ -103,6 +103,13 @@ Once lein is running:
 (harvest-all "/mnt/beast" :path-file "/home/ubuntu/resource_list.txt")
 ```
 
+If the processing of any resources fails to show the number of records found, such as in the example below, the url provided in the resource_list.txt file is not exactly the same as that in the resource or resource_staging table. This is usually because the Carto table entry does not contain the '.do' in the URL. Correct the discrepancy, using '.do' everywhere, clean up the extraneous Google cloud storage folders, and run any failed harvests again.
+```
+"Downloading records from http://ipt.vertnet.org:8080/ipt/resource.do?r=msb_herp"
+" records found"
+"Writing to /mnt/beast/2017-11-07/null-msb_herp/msb_herp.csv"
+```
+
 If you need to synchronize the resource table in CartoDB with the resource_staging table and the latest metadata from the IPT resources registered there, do the following before harvest-all:
 
 ```
