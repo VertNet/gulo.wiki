@@ -10,6 +10,23 @@ Cost before:
 
 https://console.aws.amazon.com/billing/home?#/
 
+Before proceeding, make sure that the table 'resource' is up to date in Carto. Update data set metadata in VertNet Carto resource_staging table. When complete, use the SQL window to execute
+```
+DELETE from resource
+```
+
+, then 
+
+```
+INSERT INTO resource
+(
+cartodb_id, title, url, created_at, updated_at, the_geom, eml, dwca, pubdate, orgname, description, emlrights, contact, email, icode, ipt, count, citation, networks, collectioncount, orgcountry, orgstateprovince, orgcity, source_url, migrator, license, lastindexed, gbifdatasetid, gbifpublisherid, doi) 
+SELECT 
+cartodb_id, title, url, created_at, updated_at, the_geom, eml, dwca, pubdate, orgname, description, emlrights, contact, email, icode, ipt, count::integer, citation, networks, collectioncount, orgcountry, orgstateprovince, orgcity, source_url, migrator, license, lastindexed, gbifdatasetid, gbifpublisherid, doi 
+from resource_staging 
+where ipt=True and networks like '%Vert%' 
+```
+
 Start EC2 Instance:
 ```bash
 ec2-run-instances ami-5cebac35 -n 1 -k vertnetjrw --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
