@@ -60,7 +60,10 @@ Find the instance IP address at:
 
 https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:
 
-Look to see what is in /mnt/beast already. If there, where is it coming from? Clean it and then bootstrap the instance with the software needed for harvest: 
+
+Look to see what is in /mnt/beast already. If there, where is it coming from? Clean it and then bootstrap the instance with the software needed for harvest and configure Google Cloud Storage access to harvest into:
+
+**WARNING: Be vary careful that you are actually logged into the AWS server and not in a shell on your local machine rm -r * is VERY dangerous.**
 ```bash
 cd /mnt/beast
 rm -r *
@@ -68,10 +71,6 @@ cd /home/ubuntu
 cp /home/ubuntu/gulo/dev/bootstrap.sh .
 chmod a+x bootstrap.sh
 ./bootstrap.sh
-```
-
-Configure Google Cloud Storage access to harvest into:
-```bash
 gsutil config
 ```
 Follow the instructions given, use the authentication code for the project_id "vertnet-portal".
