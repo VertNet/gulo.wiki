@@ -72,6 +72,7 @@ cp /home/ubuntu/gulo/dev/bootstrap.sh .
 chmod a+x bootstrap.sh
 ./bootstrap.sh
 gsutil config
+
 ```
 Follow the instructions given, use the authentication code for the project_id "vertnet-portal".
 
