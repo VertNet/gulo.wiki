@@ -29,7 +29,7 @@ where ipt=True and networks like '%Vert%'
 
 Start EC2 Instance:
 ```bash
-ec2-run-instances ami-5cebac35 -n 1 -k vertnetjrw --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
+ec2-run-instances ami-5cebac35 -n 1 -k vertnetfmnh --instance-type m3.xlarge -O $AWS_ACCESS_KEY -W $AWS_SECRET_KEY
 ```
 
 If you get a message such as 
