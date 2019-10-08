@@ -53,10 +53,10 @@ source ~/.bashrc
 
 Log in to EC2 instance:
 ```bash
-ssh -i ~/.ssh/vertnetjrw.pem ubuntu@[ec2-50-19-163-49].compute-1.amazonaws.com
+ssh -i ~/.ssh/vertnetfmnh.pem ubuntu@[].compute-1.amazonaws.com
 ```
 
-Find the instance IP address at:
+where [] is the ip address of the instance, which can be found at:
 
 https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Instances:
 
