@@ -66,7 +66,7 @@ Look to see what is in /mnt/beast already. If there, where is it coming from? Cl
 **WARNING: Be very careful that you are actually logged into the AWS server and not in a shell on your local machine before running the following commands. rm -r * is VERY dangerous.**
 ```bash
 cd /mnt/beast
-rm -r *
+{careful} rm -r *
 cd /home/ubuntu
 cp /home/ubuntu/gulo/dev/bootstrap.sh .
 chmod a+x bootstrap.sh
